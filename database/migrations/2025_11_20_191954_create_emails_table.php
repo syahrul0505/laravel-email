@@ -19,6 +19,7 @@ class CreateEmailsTable extends Migration
             $table->string('subject')->nullable();
             $table->string('message')->nullable();
             $table->boolean('is_sent')->default(false);
+            
             $table->timestamps();
         });
     }

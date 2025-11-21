@@ -4,21 +4,33 @@ namespace App\Http\Controllers;
 
 use App\Mail\MailSent;
 use App\Models\Email;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Yajra\DataTables\DataTables;
 
 class EmailController extends Controller
 {
-    // tampilkan halaman Outbox (semua pesan yang pernah disimpan)
     public function index()
     {
         $data['email'] = Email::orderBy('created_at', 'desc')->paginate(15);
         return view('email.index', $data);
     }
 
+    public function getData(Request $request)
+    {
+         if ($request->ajax()) {
+            return DataTables::of(Email::query())
+            ->addIndexColumn()
+            ->make(true);
+        }
+    }
+
     public function create()
     {
-        return view('email.create');
+        $data['users'] = User::orderBy('name','asc')->get();
+
+        return view('email.create', $data);
     }
 
     public function store(Request $request)
